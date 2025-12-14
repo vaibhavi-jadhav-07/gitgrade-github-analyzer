@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Repository Analysis Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h1, h2, h3 {
+            color: #333;
+        }
+
+        .score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .level {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #eef1ff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background: #eef1ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 5px 5px 0 0;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-btn a {
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SCORE & LEVEL -->
+    <div class="card">
+        <h1>GitHub Repository Evaluation</h1>
+        <p>{{ description }}</p>
+
+        <div class="score">{{ score }}/100</div>
+        <div class="level">{{ level }}</div>
+    </div>
+
+    <!-- AI SUMMARY -->
+    <div class="card">
+        <h2>AI Summary</h2>
+        <p>{{ summary }}</p>
+    </div>
+
+    <!-- PERSONALIZED ROADMAP -->
+    <div class="card">
+        <h2>Personalized Roadmap</h2>
+        <ul>
+            {% for step in roadmap %}
+                <li>{{ step }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- TECHNICAL DETAILS -->
+    <div class="card">
+        <h2>Technical Insights</h2>
+
+        <h4>Folders</h4>
+        {% for folder in folders %}
+            <span class="tag">{{ folder }}</span>
+        {% endfor %}
+
+        <h4>Languages</h4>
+        {% for lang in languages %}
+            <span class="tag">{{ lang }}</span>
+        {% endfor %}
+
+        <p><b>Total Commits:</b> {{ commits }}</p>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="back-btn">
+        <a href="/">Analyze Another Repository</a>
+    </div>
+
+</div>
+
+</body>
+</html>
